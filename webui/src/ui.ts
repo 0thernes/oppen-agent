@@ -1,4 +1,4 @@
-import type { SwarmConfig, WindowOverride } from './config.js';
+import type { SwarmConfig } from './config.js';
 import type { AgentHarness } from './harness.js';
 
 export function initUI(config: SwarmConfig, harnesses: AgentHarness[], generator: any, prompts: any) {
