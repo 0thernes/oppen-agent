@@ -1,0 +1,28 @@
+# Agent Harness: Ollama
+harness:
+  name: "Ollama"
+  id: "ollama"
+  command: "ollama run llama3"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Ollama"
+  description: "Ollama local models."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Ollama"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

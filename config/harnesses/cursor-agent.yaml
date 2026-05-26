@@ -1,0 +1,28 @@
+# Agent Harness: Cursor Agent
+harness:
+  name: "Cursor Agent"
+  id: "cursor-agent"
+  command: "cursor --agent"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Cursor+Agent"
+  description: "Cursor AI IDE agent mode."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Cursor"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

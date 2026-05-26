@@ -1,0 +1,28 @@
+# Agent Harness: Mentat
+harness:
+  name: "Mentat"
+  id: "mentat"
+  command: "mentat"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Mentat"
+  description: "Mentat AI coding assistant."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "AbanteAI"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

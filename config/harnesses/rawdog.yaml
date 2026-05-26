@@ -1,0 +1,28 @@
+# Agent Harness: Rawdog
+harness:
+  name: "Rawdog"
+  id: "rawdog"
+  command: "rawdog"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Rawdog"
+  description: "Rawdog CLI."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Rawdog"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

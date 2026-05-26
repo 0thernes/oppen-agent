@@ -1,0 +1,28 @@
+# Agent Harness: Copilot CLI
+harness:
+  name: "Copilot CLI"
+  id: "copilot-cli"
+  command: "github-copilot-cli"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Copilot+CLI"
+  description: "GitHub Copilot CLI."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "GitHub"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

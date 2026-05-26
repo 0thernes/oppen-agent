@@ -1,0 +1,28 @@
+# Agent Harness: Roo Code
+harness:
+  name: "Roo Code"
+  id: "roo-code"
+  command: "roo"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Roo+Code"
+  description: "Roo Code agent."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Roo"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

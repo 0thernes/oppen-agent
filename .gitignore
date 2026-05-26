@@ -1,0 +1,33 @@
+# General
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.local
+
+# WebUI (Bun / Node)
+node_modules/
+dist/
+build/
+.bun/
+
+# Python Launcher
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Rust Launcher
+target/
+**/*.rs.bk
+
+# Generated Output / Config
+config/local.yaml
+*.tmp
+*.bak

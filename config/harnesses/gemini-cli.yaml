@@ -1,0 +1,28 @@
+# Agent Harness: Gemini CLI
+harness:
+  name: "Gemini CLI"
+  id: "gemini-cli"
+  command: "gemini"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Gemini+CLI"
+  description: "Google Gemini CLI interface."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Google"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

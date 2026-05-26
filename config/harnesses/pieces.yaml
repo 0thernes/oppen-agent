@@ -1,0 +1,28 @@
+# Agent Harness: Pieces
+harness:
+  name: "Pieces"
+  id: "pieces"
+  command: "pieces"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Pieces"
+  description: "Pieces for Developers."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Pieces"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

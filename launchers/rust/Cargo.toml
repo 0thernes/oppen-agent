@@ -1,0 +1,9 @@
+[package]
+name = "oppengrok"
+version = "0.1.0"
+edition = "2021"
+authors = ["0thernes <0_0@0thernes.art>"]
+description = "Rust launcher for OppenAgent Swarm"
+
+[dependencies]
+# Minimal dependencies for basic launch functionality

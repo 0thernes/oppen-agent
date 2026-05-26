@@ -1,0 +1,28 @@
+# Agent Harness: Jan.ai
+harness:
+  name: "Jan.ai"
+  id: "jan"
+  command: "jan run"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Jan.ai"
+  description: "Jan.ai local models."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Jan"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

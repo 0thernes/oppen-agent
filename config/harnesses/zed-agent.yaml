@@ -1,0 +1,28 @@
+# Agent Harness: Zed AI
+harness:
+  name: "Zed AI"
+  id: "zed-agent"
+  command: "zed"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Zed+AI"
+  description: "Zed AI."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Zed"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

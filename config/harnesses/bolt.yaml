@@ -1,0 +1,28 @@
+# Agent Harness: Bolt.new
+harness:
+  name: "Bolt.new"
+  id: "bolt"
+  command: "bolt"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Bolt.new"
+  description: "Bolt.new web AI."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "StackBlitz"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

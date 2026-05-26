@@ -1,0 +1,39 @@
+# OppenAgent Configuration
+oppenagent:
+  version: "0.1.0"
+  
+  # Swarm Setup
+  swarm:
+    windows: 4
+    tabs_per_window: 10
+    total_agents: 40  # computed
+  
+  # Workspace
+  workspace:
+    path: "Z:\\Orca\\Workspaces\\Stress Test Agents Maxxxing"  # customize to your dev drive
+  
+  # Terminal
+  terminal:
+    tab_title: "☢️ OPPENGROK 💥"
+    monitor_mode: "Largest"  # Primary | Largest | Index
+    monitor_index: 0
+  
+  # Default Agent
+  agent:
+    harness: "grok"  # name of harness file in config/harnesses/
+    command: "grok"
+    args: []
+  
+  # Per-Tab Overrides (optional)
+  tabs: []
+  # Example:
+  # - window: 1
+  #   tab: 1
+  #   harness: "claude-code"
+  #   command: "claude"
+  #   prompt_injection: "Focus on backend API development"
+  
+  # Prompt Injection
+  prompt:
+    system_prompt: ""  # injected as initial prompt
+    injection_mode: "prepend"  # prepend | append | replace

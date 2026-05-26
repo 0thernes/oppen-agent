@@ -1,0 +1,28 @@
+# Agent Harness: Text Gen WebUI
+harness:
+  name: "Text Gen WebUI"
+  id: "text-gen-webui"
+  command: "text-generation-webui"
+  args: []
+  install: "echo 'See documentation for install instructions.'"
+  website: "https://google.com/search?q=Text+Gen+WebUI"
+  description: "Text Gen WebUI."
+  
+  platforms:
+    windows: true
+    macos: true
+    linux: true
+  
+  capabilities:
+    subagents: false
+    code_editing: true
+    terminal_access: true
+    web_browsing: false
+    file_system: true
+  
+  model:
+    provider: "Oobabooga"
+    default_model: "default"
+    supports_custom_model: true
+  
+  notes: ""

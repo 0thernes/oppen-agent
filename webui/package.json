@@ -1,0 +1,17 @@
+{
+  "name": "oppenagent-webui",
+  "version": "0.1.0",
+  "description": "OppenAgent WebUI — Configure and generate AI agent swarm launcher scripts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/app.ts",
+    "build": "bun build src/app.ts --outdir dist --minify",
+    "preview": "bunx serve ."
+  },
+  "license": "AGPL-3.0-or-later",
+  "author": "0thernes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0thernes/OppenAgent"
+  }
+}

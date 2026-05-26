@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OppenAgent — Manhattan Swarm Intelligence</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☢️</text></svg>">
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">☢️</span>
+        <span class="brand-name">OppenAgent</span>
+        <span class="brand-version">v0.1.0</span>
+      </div>
+      
+      <div class="sidebar-nav">
+        <div class="sidebar-section-label">Configuration</div>
+        <div class="nav-item active" data-target="section-swarm">
+          <span class="nav-icon">📊</span> Swarm Setup
+        </div>
+        <div class="nav-item" data-target="section-harnesses">
+          <span class="nav-icon">🤖</span> Agent Harnesses
+        </div>
+        <div class="nav-item" data-target="section-prompts">
+          <span class="nav-icon">💉</span> Prompt Injection
+        </div>
+        
+        <div class="sidebar-section-label mt-4">Generation</div>
+        <div class="nav-item" data-target="section-preview">
+          <span class="nav-icon">💻</span> Code Preview
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <span>By 0thernes</span>
+        <a href="https://github.com/0thernes/OppenAgent" target="_blank">GitHub Repository</a>
+      </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title" id="current-section-title">Swarm Setup</div>
+      <div class="header-actions">
+        <div class="header-status">
+          <div class="status-dot"></div>
+          <span>Systems Nominal</span>
+        </div>
+        <button class="btn btn-primary" id="btn-generate-all">
+          <span>⚡ Generate Scripts</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Swarm Setup Section -->
+      <section id="section-swarm" class="page-section active">
+        <div class="section-header">
+          <h2>Swarm Configuration</h2>
+          <p>Configure the dimensions of your AI agent swarm. The standard Manhattan setup uses 4 quadrants with 10 tabs each.</p>
+        </div>
+        
+        <div class="card-grid mb-6">
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-total-agents">40</div>
+            <div class="stat-label">Total Agents</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-windows">4</div>
+            <div class="stat-label">Windows (Quadrants)</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-tabs">10</div>
+            <div class="stat-label">Tabs per Window</div>
+          </div>
+        </div>
+
+        <div class="card mb-6">
+          <h3 class="card-title">Global Settings</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Windows (1-4)</label>
+              <input type="number" id="input-windows" class="form-input" min="1" max="4" value="4">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tabs per Window (1-20)</label>
+              <input type="number" id="input-tabs" class="form-input" min="1" max="20" value="10">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Default Workspace Path</label>
+              <input type="text" id="input-workspace" class="form-input" value="Z:\Orca\Workspaces\Stress Test Agents Maxxxing" placeholder="/path/to/project">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Monitor Mode</label>
+              <select id="select-monitor" class="form-select">
+                <option value="Primary">Primary</option>
+                <option value="Largest" selected>Largest (Recommended)</option>
+                <option value="Index">Custom Index</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Visualizer</h3>
+          <p class="text-muted text-sm mb-4">Click a quadrant to configure per-window/tab overrides.</p>
+          <div class="quadrant-grid" id="quadrant-visualizer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent Harnesses Section -->
+      <section id="section-harnesses" class="page-section">
+        <div class="section-header">
+          <h2>Agent Harnesses</h2>
+          <p>Select the default AI agent to run in your swarm, or customize per tab.</p>
+        </div>
+
+        <div class="search-box mb-6">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-harness" class="form-input" placeholder="Search 50+ supported agents (e.g., Grok, Claude, Aider)...">
+        </div>
+
+        <div class="tabs" id="harness-tabs">
+          <button class="tab-item active" data-filter="all">All Agents</button>
+          <button class="tab-item" data-filter="cli">CLI Native</button>
+          <button class="tab-item" data-filter="local">Local Inference</button>
+          <button class="tab-item" data-filter="editor">Editor Integrations</button>
+        </div>
+
+        <div class="card-grid" id="harness-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Prompt Injection Section -->
+      <section id="section-prompts" class="page-section">
+        <div class="section-header">
+          <h2>Prompt Injection</h2>
+          <p>Configure system prompts and initial instructions injected into your agents upon startup.</p>
+        </div>
+
+        <div class="card mb-6">
+          <h3 class="card-title">Global System Prompt</h3>
+          <div class="form-group">
+            <label class="form-label">Injection Mode</label>
+            <select id="select-injection-mode" class="form-select mb-4">
+              <option value="prepend">Prepend to agent startup</option>
+              <option value="append">Append to agent startup</option>
+              <option value="replace">Replace command entirely (Advanced)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">System Instruction</label>
+            <textarea id="input-system-prompt" class="form-textarea" placeholder="Enter instructions to be passed to all agents (e.g., 'You are an expert systems engineer focusing on Rust and WebAssembly...')."></textarea>
+          </div>
+          <div class="flex gap-2 mt-4">
+            <button class="btn btn-secondary btn-sm" id="btn-template-backend">Load Backend Template</button>
+            <button class="btn btn-secondary btn-sm" id="btn-template-frontend">Load Frontend Template</button>
+            <button class="btn btn-secondary btn-sm" id="btn-template-security">Load Security Template</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Code Preview Section -->
+      <section id="section-preview" class="page-section">
+        <div class="section-header flex justify-between items-center">
+          <div>
+            <h2>Code Preview</h2>
+            <p>Review the generated launcher scripts before downloading.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-download-all">
+            <span>⬇️ Download Archive</span>
+          </button>
+        </div>
+
+        <div class="tabs" id="preview-tabs">
+          <button class="tab-item active" data-lang="powershell">PowerShell (.ps1)</button>
+          <button class="tab-item" data-lang="python">Python (.py)</button>
+          <button class="tab-item" data-lang="bash">Bash (.sh)</button>
+          <button class="tab-item" data-lang="typescript">TypeScript (.ts)</button>
+          <button class="tab-item" data-lang="rust">Rust (main.rs)</button>
+          <button class="tab-item" data-lang="yaml">Config (.yaml)</button>
+        </div>
+
+        <div class="code-preview">
+          <div class="code-preview-header">
+            <div class="dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="lang-label" id="preview-lang-label">POWERSHELL</div>
+            <button class="btn btn-ghost" id="btn-copy-code">Copy</button>
+          </div>
+          <div class="code-preview-body">
+            <pre><code id="code-output">Generating script...</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal for Quadrant overrides -->
+  <div class="modal-overlay hidden" id="override-modal">
+    <div class="modal">
+      <h3 class="card-title mb-4" id="override-modal-title">Quadrant 1 (Top Left)</h3>
+      <div class="form-group">
+        <label class="form-label">Override Agent Harness</label>
+        <select class="form-select mb-4" id="override-harness">
+          <option value="">-- Use Default --</option>
+          <option value="grok">Grok CLI</option>
+          <option value="claude-code">Claude Code</option>
+          <option value="aider">Aider</option>
+          <option value="cursor">Cursor Agent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Override Workspace</label>
+        <input type="text" class="form-input mb-4" id="override-workspace" placeholder="Optional specific path">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tab-Specific Prompt Injection</label>
+        <textarea class="form-textarea" id="override-prompt" placeholder="Instructions specific to this window's tabs..."></textarea>
+      </div>
+      <div class="flex justify-between mt-6">
+        <button class="btn btn-ghost" id="btn-close-modal">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-override">Save Overrides</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script type="module" src="src/app.ts"></script>
+</body>
+</html>
