@@ -19,8 +19,31 @@ export function initUI(config: SwarmConfig, harnesses: AgentHarness[], generator
       
       const title = document.getElementById('current-section-title');
       if (title) title.textContent = (e.currentTarget as HTMLElement).textContent?.trim() || '';
+
+      // Accessibility focus management
+      document.getElementById(target)?.focus();
     });
   });
+
+  // Toast Notification System
+  function showToast(message: string, type: 'success' | 'error' = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
+    toast.innerHTML = `
+      <span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span>
+      <span class="toast-message">${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('toast-hiding');
+      toast.addEventListener('animationend', () => toast.remove());
+    }, 3000);
+  }
 
   // Harness Catalog
   function renderHarnesses(filter = 'all') {
@@ -114,12 +137,14 @@ export function initUI(config: SwarmConfig, harnesses: AgentHarness[], generator
     
     if (!harness && !workspace && !prompt) {
       delete config.overrides[currentWindowModal];
+      showToast(`Removed overrides for Window ${currentWindowModal}`, 'success');
     } else {
       config.overrides[currentWindowModal] = {
         ...(harness ? { harness } : {}),
         ...(workspace ? { workspace } : {}),
         ...(prompt ? { prompt } : {})
       };
+      showToast(`Saved overrides for Window ${currentWindowModal}`, 'success');
     }
     
     modal?.classList.add('hidden');
@@ -179,6 +204,16 @@ export function initUI(config: SwarmConfig, harnesses: AgentHarness[], generator
     labelEl.textContent = lang.toUpperCase();
     codeEl.textContent = generator.generateScript(lang);
   }
+
+  // Copy Code
+  document.getElementById('btn-copy-code')?.addEventListener('click', () => {
+    const codeEl = document.getElementById('code-output');
+    if (!codeEl) return;
+    
+    navigator.clipboard.writeText(codeEl.textContent || '')
+      .then(() => showToast('Copied to clipboard!', 'success'))
+      .catch(() => showToast('Failed to copy', 'error'));
+  });
 
   // Initial render
   renderHarnesses();

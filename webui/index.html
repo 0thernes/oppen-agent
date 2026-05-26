@@ -19,22 +19,22 @@
         <span class="brand-version">v0.1.0</span>
       </div>
       
-      <div class="sidebar-nav">
+      <div class="sidebar-nav" role="navigation" aria-label="Main Navigation">
         <div class="sidebar-section-label">Configuration</div>
-        <div class="nav-item active" data-target="section-swarm">
-          <span class="nav-icon">📊</span> Swarm Setup
-        </div>
-        <div class="nav-item" data-target="section-harnesses">
-          <span class="nav-icon">🤖</span> Agent Harnesses
-        </div>
-        <div class="nav-item" data-target="section-prompts">
-          <span class="nav-icon">💉</span> Prompt Injection
-        </div>
+        <button class="nav-item active" data-target="section-swarm" role="tab" aria-selected="true" aria-controls="section-swarm">
+          <span class="nav-icon" aria-hidden="true">📊</span> Swarm Setup
+        </button>
+        <button class="nav-item" data-target="section-harnesses" role="tab" aria-selected="false" aria-controls="section-harnesses">
+          <span class="nav-icon" aria-hidden="true">🤖</span> Agent Harnesses
+        </button>
+        <button class="nav-item" data-target="section-prompts" role="tab" aria-selected="false" aria-controls="section-prompts">
+          <span class="nav-icon" aria-hidden="true">💉</span> Prompt Injection
+        </button>
         
         <div class="sidebar-section-label mt-4">Generation</div>
-        <div class="nav-item" data-target="section-preview">
-          <span class="nav-icon">💻</span> Code Preview
-        </div>
+        <button class="nav-item" data-target="section-preview" role="tab" aria-selected="false" aria-controls="section-preview">
+          <span class="nav-icon" aria-hidden="true">💻</span> Code Preview
+        </button>
       </div>
       
       <div class="sidebar-footer">
@@ -58,10 +58,10 @@
     </header>
 
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="main-content" role="main">
       
       <!-- Swarm Setup Section -->
-      <section id="section-swarm" class="page-section active">
+      <section id="section-swarm" class="page-section active" role="tabpanel" tabindex="0">
         <div class="section-header">
           <h2>Swarm Configuration</h2>
           <p>Configure the dimensions of your AI agent swarm. The standard Manhattan setup uses 4 quadrants with 10 tabs each.</p>
@@ -120,31 +120,31 @@
       </section>
 
       <!-- Agent Harnesses Section -->
-      <section id="section-harnesses" class="page-section">
+      <section id="section-harnesses" class="page-section" role="tabpanel" tabindex="0">
         <div class="section-header">
           <h2>Agent Harnesses</h2>
           <p>Select the default AI agent to run in your swarm, or customize per tab.</p>
         </div>
 
         <div class="search-box mb-6">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="search-harness" class="form-input" placeholder="Search 50+ supported agents (e.g., Grok, Claude, Aider)...">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="search-harness" class="form-input" placeholder="Search 50+ supported agents (e.g., Grok, Claude, Aider)..." aria-label="Search agents">
         </div>
 
-        <div class="tabs" id="harness-tabs">
-          <button class="tab-item active" data-filter="all">All Agents</button>
-          <button class="tab-item" data-filter="cli">CLI Native</button>
-          <button class="tab-item" data-filter="local">Local Inference</button>
-          <button class="tab-item" data-filter="editor">Editor Integrations</button>
+        <div class="tabs" id="harness-tabs" role="tablist" aria-label="Harness Categories">
+          <button class="tab-item active" data-filter="all" role="tab" aria-selected="true">All Agents</button>
+          <button class="tab-item" data-filter="cli" role="tab" aria-selected="false">CLI Native</button>
+          <button class="tab-item" data-filter="local" role="tab" aria-selected="false">Local Inference</button>
+          <button class="tab-item" data-filter="editor" role="tab" aria-selected="false">Editor Integrations</button>
         </div>
 
-        <div class="card-grid" id="harness-grid">
+        <div class="card-grid" id="harness-grid" role="list">
           <!-- Populated by JS -->
         </div>
       </section>
 
       <!-- Prompt Injection Section -->
-      <section id="section-prompts" class="page-section">
+      <section id="section-prompts" class="page-section" role="tabpanel" tabindex="0">
         <div class="section-header">
           <h2>Prompt Injection</h2>
           <p>Configure system prompts and initial instructions injected into your agents upon startup.</p>
@@ -153,7 +153,7 @@
         <div class="card mb-6">
           <h3 class="card-title">Global System Prompt</h3>
           <div class="form-group">
-            <label class="form-label">Injection Mode</label>
+            <label class="form-label" for="select-injection-mode">Injection Mode</label>
             <select id="select-injection-mode" class="form-select mb-4">
               <option value="prepend">Prepend to agent startup</option>
               <option value="append">Append to agent startup</option>
@@ -161,7 +161,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">System Instruction</label>
+            <label class="form-label" for="input-system-prompt">System Instruction</label>
             <textarea id="input-system-prompt" class="form-textarea" placeholder="Enter instructions to be passed to all agents (e.g., 'You are an expert systems engineer focusing on Rust and WebAssembly...')."></textarea>
           </div>
           <div class="flex gap-2 mt-4">
@@ -173,7 +173,7 @@
       </section>
 
       <!-- Code Preview Section -->
-      <section id="section-preview" class="page-section">
+      <section id="section-preview" class="page-section" role="tabpanel" tabindex="0">
         <div class="section-header flex justify-between items-center">
           <div>
             <h2>Code Preview</h2>
