@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
-const cwd = 'Z:\\\\[Vibe Coded (AI)]\\\\GROK BUILD\\\\OppenAgent';
+const cwd = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schema = JSON.parse(fs.readFileSync(path.join(cwd, 'config/schema.json'), 'utf8'));
 
 // A very naive YAML parser just to check syntax for this specific test

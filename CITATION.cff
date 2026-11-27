@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "OppenAgent"
+abstract: "Multi-terminal AI agent launcher prototypes (PowerShell, Python, Bash, TypeScript, Rust), 50 YAML agent-harness definitions, and a static WebUI generator."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+version: "0.1.0"
+date-released: "2026-05-26"
+license: AGPL-3.0-only
+repository-code: "https://github.com/0thernes/oppen-agent"

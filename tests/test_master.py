@@ -4,7 +4,9 @@ import yaml
 import json
 import subprocess
 
-CWD = r"Z:\[Vibe Coded (AI)]\GROK BUILD\OppenAgent"
+import shutil
+
+CWD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def print_hdr(msg):
     print(f"\\n{'='*40}\\n[TEST] {msg}\\n{'='*40}")
@@ -37,11 +39,21 @@ def test_subset_d():
     assert "OppenAgent" in res.stdout, "Python launcher failed --help"
     print("✅ Python argparse dry run successful")
 
-    # 2. PowerShell AST check
-    ps_cmd = "& { trap { exit 1 }; $null = [Management.Automation.Language.Parser]::ParseFile('launchers/powershell/oppengrok.ps1', [ref]$null, [ref]$null) }"
-    res2 = subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd])
-    assert res2.returncode == 0, "PowerShell AST validation failed"
-    print("✅ PowerShell Win32/AST check successful")
+    # 2. PowerShell AST check (when powershell/pwsh is available)
+    ps_exe = shutil.which("pwsh") or shutil.which("powershell")
+    if ps_exe:
+        ps_script = os.path.join(CWD, "launchers", "powershell", "oppengrok.ps1")
+        ps_cmd = (
+            "$errors = $null; "
+            "$null = [Management.Automation.Language.Parser]::ParseFile($env:OPPEN_PS_SCRIPT, [ref]$null, [ref]$errors); "
+            "if ($errors -and $errors.Count -gt 0) { exit 1 }"
+        )
+        env = dict(os.environ, OPPEN_PS_SCRIPT=ps_script)
+        res2 = subprocess.run([ps_exe, "-NoProfile", "-Command", ps_cmd], cwd=CWD, env=env)
+        assert res2.returncode == 0, "PowerShell AST validation failed"
+        print("✅ PowerShell Win32/AST check successful")
+    else:
+        print("⚠️ PowerShell executable not found; skipped PowerShell AST check")
 
 def test_subset_e():
     print_hdr("Subset E: E2E Integration")

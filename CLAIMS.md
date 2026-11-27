@@ -1,0 +1,13 @@
+# Claims ledger
+
+Every number or promise in the README and docs maps to the command that checks it, the test that verifies it, and the observation that would prove us wrong. No row, no claim. (Build Standard B04, B05, B42.)
+
+| ID | Claim (exact or scoped) | Where it appears | Command | Test | Refuted if | Last verified value | Date | Status |
+|---|---|---|---|---|---|---|---|---|
+| C01 | `config/schema.json` parses as valid JSON, `config/default.yaml` parses as valid YAML, and `config/harnesses/` contains 50 valid YAML harness definitions with `harness.platforms` | `README.md` (50+ Agent Harnesses -> exact count is 50) | `python tests/test_master.py` | `tests/test_master.py::test_subset_a`, `tests/test_config.ts` | JSON/YAML parsing raises an exception, harness count != 50, or any harness lacks `harness.platforms` | 50/50 YAML harnesses validated in both Python and Bun | 2026-11-27 | verified |
+| C02 | Python launcher parses CLI arguments (`--help`) cleanly and PowerShell launcher `launchers/powershell/oppengrok.ps1` parses with zero PowerShell AST errors | `README.md` (Quick Start) | `python tests/test_master.py` | `tests/test_master.py::test_subset_d` | `oppengrok.py --help` omits `OppenAgent` or exits non-zero, or PowerShell `Parser::ParseFile` reports syntax errors | Exit 0 (Python `--help` OK, PowerShell AST 0 errors) | 2026-11-27 | verified |
+| C03 | Rust launcher compiles cleanly via `cargo check` | `README.md` (Quick Start — Rust) | `cargo check --manifest-path launchers/rust/Cargo.toml` | Rust compiler type/borrow check | `cargo check` exits non-zero | Exit 0 (`Finished dev profile`) | 2026-11-27 | verified |
+| C04 | Prebuilt static WebUI bundle exists at `webui/dist/app.js` | `README.md` (The WebUI) | `python tests/test_master.py` | `tests/test_master.py::test_subset_e` | `webui/dist/app.js` is missing | Exists (`test_subset_e` passes) | 2026-11-27 | verified |
+| C05 | Launchers read `config/default.yaml`, snap 4 terminal windows to screen quadrants, inject prompts, and run natively across Windows/macOS/Linux in Python/TS/Rust | `README.md` (What Is OppenAgent?) | Code inspection of `launchers/*` | None (not implemented) | Inspecting `launchers/powershell/oppengrok.ps1`, `launchers/python/oppengrok.py`, `launchers/typescript/oppengrok.ts`, and `launchers/rust/src/main.rs` shows hardcoded defaults, unused `SetWindowPos`, non-Windows stub prints, and no YAML parsing or prompt injection | **Not implemented in current 0.1.0 prototype** — see `LIMITATIONS.md` | 2026-11-27 | unverified |
+
+Status is one of: `verified`, `unverified`, `retracted`. Retractions stay in the table with the reason.

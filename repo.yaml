@@ -1,0 +1,116 @@
+# Project manifest for the Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "oppen-agent"
+description: "Multi-terminal AI agent launcher prototypes, 50 YAML agent harness specs, and static WebUI generator."
+owner: "0thernes"
+year: "2026"
+project_type: cli
+stack: [python, node, rust]
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: true
+  native: false
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: false
+  experimental: false
+  ml: false
+  formal: false
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md"}
+  A03: {status: done, evidence: "README.md"}
+  A04: {status: done, evidence: "README.md"}
+  A05: {status: todo, note: "Add screenshot of WebUI to README"}
+  A06: {status: done, evidence: "LICENSE"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION"}
+  A09: {status: done, evidence: "tests/test_master.py"}
+  A10: {status: todo, note: "No GitHub Actions CI workflow yet"}
+  A11: {status: todo, note: "No release tag workflow yet"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: partial, evidence: ".editorconfig", note: "Missing .gitattributes"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: todo}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/bug_report.md"}
+  A19: {status: partial, note: "GitHub About description empty or minimal"}
+  A20: {status: done, evidence: "docs/guides/architecture.md"}
+  A21: {status: todo}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done}
+  A24: {status: done}
+  A25: {status: todo}
+  A26: {status: todo}
+  A27: {status: todo}
+  A28: {status: n/a, note: "Prototype multi-language launcher repo, not a published package"}
+  A29: {status: todo}
+  A30: {status: todo}
+  A31: {status: todo, note: "Add justfile or Makefile wrapping tests"}
+  A32: {status: done, evidence: "AGENTS.md"}
+  A33: {status: partial, evidence: "config/default.yaml"}
+  A34: {status: n/a, note: "Local launcher scripts and static WebUI, not a service"}
+  A35: {status: todo}
+  A36: {status: n/a, note: "Not deployed"}
+  A37: {status: n/a, note: "No speed claims"}
+  A38: {status: todo, note: "WebUI accessibility not automatically tested"}
+  A39: {status: todo}
+  A40: {status: n/a, note: "Launches external terminal commands; does not embed or call AI SDKs"}
+  A41: {status: n/a, note: "Not a library package"}
+  A42: {status: todo}
+  A43: {status: n/a, note: "Not a library package"}
+  A44: {status: todo}
+  A45: {status: n/a, note: "Does not collect or store personal data"}
+  B01: {status: partial, evidence: "REPLICATION.md"}
+  B02: {status: partial, evidence: "launchers/rust/Cargo.lock", note: "Rust and WebUI lockfiles exist; Python lacks lockfile"}
+  B03: {status: todo}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "tests/test_master.py"}
+  B06: {status: todo, note: "Add negative tests for invalid harness YAMLs and bad CLI flags"}
+  B07: {status: done, evidence: "tests/test_master.py", note: "Dynamic repo-root resolution regression verified"}
+  B08: {status: todo}
+  B09: {status: n/a, note: "No external API"}
+  B10: {status: todo}
+  B11: {status: todo}
+  B12: {status: todo}
+  B13: {status: todo}
+  B14: {status: todo}
+  B15: {status: n/a, note: "No C/C++ native code"}
+  B16: {status: n/a, note: "No unsafe native code"}
+  B17: {status: todo}
+  B18: {status: partial, evidence: "launchers/rust/Cargo.toml", note: "Rust checked via cargo check; WebUI has tsconfig.json"}
+  B19: {status: n/a, note: "No in-process concurrency"}
+  B20: {status: n/a, note: "No numerical computation"}
+  B21: {status: n/a, note: "Not a service"}
+  B22: {status: n/a, note: "Launcher prototype"}
+  B23: {status: n/a, note: "Launcher prototype"}
+  B24: {status: n/a, note: "Launcher prototype"}
+  B25: {status: n/a, note: "Launcher prototype"}
+  B26: {status: n/a, note: "No speed claims"}
+  B27: {status: n/a, note: "No speed claims"}
+  B28: {status: n/a, note: "No experimental claims"}
+  B29: {status: n/a, note: "No experimental claims"}
+  B30: {status: n/a, note: "No experimental claims"}
+  B31: {status: n/a, note: "No experimental claims"}
+  B32: {status: n/a, note: "No experimental claims"}
+  B33: {status: n/a, note: "No ML model"}
+  B34: {status: n/a, note: "No generative AI calls"}
+  B35: {status: todo}
+  B36: {status: todo}
+  B37: {status: todo}
+  B38: {status: todo}
+  B39: {status: n/a, note: "No dataset"}
+  B40: {status: done, evidence: "audit/AUDIT_LOG.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md"}
+  B42: {status: done, evidence: "CLAIMS.md"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: done, evidence: "REPLICATION.md"}
+  B45: {status: todo}
